@@ -54,6 +54,7 @@ def parse_contest(sh):
         return None
     row = sh.row_values(total_row)
     cast = int(float(row[3])) if row[3] != "" else None
+    reg = int(float(row[2])) if row[2] != "" else None
     cands = [(name, int(float(row[j]))) for j, name in cand_cols if row[j] != ""]
     m = re.search(r"Vote For (\d+)", title, re.I)
     seats = int(m.group(1)) if m else 1
@@ -64,7 +65,37 @@ def parse_contest(sh):
             break
         except ValueError:
             pass
-    return {"title": title, "cast": cast, "cands": cands, "seats": seats, "date": date}
+    return {
+        "title": title,
+        "cast": cast,
+        "reg": reg,
+        "cands": cands,
+        "seats": seats,
+        "date": date,
+        "merged": False,
+    }
+
+
+def merge_split(contests):
+    """The ROV report can split one contest with many candidates across consecutive
+    sheets that share the same title, registered voters and voters cast (seen for the
+    2020 Oceanside mayor race). Merge those into one contest and flag it."""
+    out = []
+    for c in contests:
+        prev = out[-1] if out else None
+        if (
+            prev
+            and prev["title"] == c["title"]
+            and prev["date"] == c["date"]
+            and prev["reg"] == c["reg"]
+            and prev["cast"] == c["cast"]
+            and not ({n for n, _ in prev["cands"]} & {n for n, _ in c["cands"]})
+        ):
+            prev["cands"] += c["cands"]
+            prev["merged"] = True
+        else:
+            out.append(c)
+    return out
 
 
 def to_rows(c, source, notes_extra=""):
@@ -113,7 +144,7 @@ def to_rows(c, source, notes_extra=""):
 def main(path, out_csv, needle):
     wb = xlrd.open_workbook(path, on_demand=True)
     src = path.split("/")[-1] + " (SD County ROV precinct canvass, official final)"
-    rows, seen = [], 0
+    rows, seen, contests = [], 0, []
     for i in range(1, wb.nsheets):
         sh = wb.sheet_by_index(i)
         title = clean(sh.cell_value(4, 2)) if sh.nrows > 5 else ""
@@ -122,9 +153,16 @@ def main(path, out_csv, needle):
             continue
         c = parse_contest(sh)
         if c:
-            rows += to_rows(c, src)
-            seen += 1
+            contests.append(c)
         wb.unload_sheet(i)
+    for c in merge_split(contests):
+        extra = (
+            "Contest split across 2 sheets in source; merged (same precincts, registered and cast)."
+            if c["merged"]
+            else ""
+        )
+        rows += to_rows(c, src, extra)
+        seen += 1
     with open(out_csv, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(COLS)
