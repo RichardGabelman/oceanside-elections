@@ -7,7 +7,11 @@ contest. Row 4 col 2 holds the contest title, row 5 holds candidate names in col
 voters cast (col 3) and each candidate's final votes.
 """
 
-import csv, re, sys
+import csv
+import re
+import sys
+from datetime import datetime
+
 import xlrd
 
 COLS = [
@@ -53,7 +57,14 @@ def parse_contest(sh):
     cands = [(name, int(float(row[j]))) for j, name in cand_cols if row[j] != ""]
     m = re.search(r"Vote For (\d+)", title, re.I)
     seats = int(m.group(1)) if m else 1
-    return {"title": title, "cast": cast, "cands": cands, "seats": seats}
+    date = ""
+    for c in sh.row_values(1):
+        try:
+            date = datetime.strptime(clean(c), "%B %d, %Y").strftime("%Y-%m-%d")
+            break
+        except ValueError:
+            pass
+    return {"title": title, "cast": cast, "cands": cands, "seats": seats, "date": date}
 
 
 def to_rows(c, source, notes_extra=""):
@@ -72,7 +83,7 @@ def to_rows(c, source, notes_extra=""):
     for name, v in c["cands"]:
         out.append(
             [
-                "2024-11-05",
+                c["date"],
                 "general",
                 office,
                 district,
