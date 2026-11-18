@@ -16,5 +16,5 @@ undervotes,integer,blank if unavailable,"Ballots with no selection in this race,
 geography,text,citywide | district,Whether voters citywide or only within a district vote in the race. Use with election_date to separate the at-large and district council eras.
 certified,text,yes | no,"yes only if the numbers come from the certified canvass, not election-night or interim counts."
 source,text,,Document name or URL the numbers came from.
-date_retrieved,date,YYYY-MM-DD,When you pulled the numbers.
+date_retrieved,date,YYYY-MM-DD,When the numbers were pulled.
 notes,text,,"Recounts, ties, special circumstances, or doubts to resolve."
