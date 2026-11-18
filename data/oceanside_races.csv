@@ -1,0 +1,3 @@
+election_date,election_type,office,district,seats_up,num_candidates,candidate_name,votes,is_incumbent,is_winner,is_write_in,total_votes_in_race,ballots_cast,undervotes,geography,certified,source,date_retrieved,notes
+2024-11-05,general,Mayor,,1,2,Esther Sanchez,39100,yes,yes,no,77968,,,citywide,yes,"San Diego County ROV final results (as reported by North Coast Current, Dec 2024)",,EXAMPLE ROW from news report of final county results; verify against ROV canvass before use
+2024-11-05,general,Mayor,,1,2,Ryan Keim,38868,no,no,no,77968,,,citywide,yes,"San Diego County ROV final results (as reported by North Coast Current, Dec 2024)",,EXAMPLE ROW from news report of final county results; verify against ROV canvass before use

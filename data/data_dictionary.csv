@@ -1,0 +1,21 @@
+field,type,allowed_values_or_format,description
+election_date,date,YYYY-MM-DD,Date of the election.
+election_type,text,general | primary | special | runoff,Kind of election.
+office,text,Mayor | City Council | City Clerk | City Treasurer | other,Office being contested.
+district,text,1-4 or blank,Council district number. Leave blank for citywide or at-large offices.
+seats_up,integer,"1, 2, ...",Number of seats filled in the race (the 'vote for N' number). Multi-seat races need separate treatment in analysis.
+num_candidates,integer,,"Number of candidates on the ballot for this race, including write-ins listed in the canvass."
+candidate_name,text,,Candidate name as printed in the canvass.
+votes,integer,,Votes the candidate received.
+is_incumbent,text,yes | no,Whether the candidate held the office being contested at election time.
+is_winner,text,yes | no,Whether the candidate won a seat in this race.
+is_write_in,text,yes | no,Whether the candidate was a write-in.
+total_votes_in_race,integer,,"Total votes counted in the race, as reported (for multi-seat races, total votes cast across all candidates)."
+ballots_cast,integer,blank if unavailable,"Ballots cast in the jurisdiction, if the canvass reports it. Lets you compute share of ballots for multi-seat races."
+undervotes,integer,blank if unavailable,"Ballots with no selection in this race, if reported."
+geography,text,citywide | district,Whether voters citywide or only within a district vote in the race. Use with election_date to separate the at-large and district council eras.
+certified,text,yes | no,"yes only if the numbers come from the certified canvass, not election-night or interim counts."
+source,text,,Document name or URL the numbers came from.
+date_retrieved,date,YYYY-MM-DD,When you pulled the numbers.
+notes,text,,"Recounts, ties, special circumstances, or doubts to resolve."
+"(derived, not stored)",,,"Compute in your script, not by hand: winner_share = winner votes / total_votes_in_race, runner_up_share, margin, majority_winner (winner_share > 0.5). For multi-seat races, also compute votes / ballots_cast where available."
