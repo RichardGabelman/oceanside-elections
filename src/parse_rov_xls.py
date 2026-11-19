@@ -106,7 +106,8 @@ def to_rows(c, source, notes_extra=""):
         r"^CITY OF [A-Z ]+? (?=MAYOR|MEMBER|CITY CLERK|TREASURER|CITY ATTORNEY)", "", t
     )
     office = re.sub(r"\s*Vote For \d+", "", office)
-    office = re.sub(r"\s*DISTRICT NO\. \d+", "", office).strip().title()
+    office = re.sub(r"\s*DISTRICT NO\. \d+", "", office).strip()
+    office = re.sub(r"^MEMBER, ", "", office).title()
     total = sum(v for _, v in c["cands"])
     ranked = sorted(c["cands"], key=lambda x: -x[1])
     winners = {n for n, _ in ranked[: c["seats"]]}
