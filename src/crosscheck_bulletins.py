@@ -33,7 +33,8 @@ master = load(sys.argv[1])
 ok = bad = 0
 for p in sys.argv[2:]:
     b = load(p)
-    for key, g in b.groupby("key"):
+    for key_raw, g in b.groupby("key"):
+        key = str(key_raw)
         m = master[master.key == key]
         probs = []
         if m.empty:
@@ -71,7 +72,7 @@ for p in sys.argv[2:]:
                 probs.append("bulletin internal check: " + g.notes.iloc[0])
         print(
             ("OK   " if not probs else "DIFF ")
-            + key  # type: ignore
+            + key
             + (" | " + " ; ".join(probs) if probs else "")
         )
         ok += not probs
