@@ -58,8 +58,9 @@ HEADER = re.compile(
     r"^(County of San Diego|.*(General|Primary|Statewide) Election|Official Results|\(San Diego|"
     r"Registered( Turnout)?$|Voters$|Turnout$|Total Registration|Mail \d|Polls \d|Vote Centers \d|"
     r"Printed:|Date:|Time:|Page[: ]|Num\. Report|Registered Voters|Portion Only|"
-    r"(%s) \d{1,2}, \d{4}|Gubernatorial|Presidential|Only\)|\(San Diego Portion)"
-    % MONTHS
+    r"((Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, )?(%s) \d{1,2}, \d{4}|Gubernatorial|Presidential|Only\)|\(San Diego Portion)"
+    % MONTHS,
+    re.I,
 )
 
 
@@ -121,7 +122,7 @@ def parse_pdf(path):
             from datetime import datetime
 
             date = datetime.strptime(m.group(0), "%B %d, %Y").strftime("%Y-%m-%d")
-        if "Primary" in head:
+        if "primary" in head.lower():
             etype = "primary"
         lines = [l for p in pdf.pages for l in page_lines(p)]
 
