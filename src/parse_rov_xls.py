@@ -8,6 +8,7 @@ voters cast (col 3) and each candidate's final votes.
 """
 
 import csv
+import os
 import re
 import sys
 from datetime import datetime
@@ -144,7 +145,7 @@ def to_rows(c, source, notes_extra=""):
 
 def main(path, out_csv, needle):
     wb = xlrd.open_workbook(path, on_demand=True)
-    src = path.split("/")[-1] + " (SD County ROV precinct canvass, official final)"
+    src = os.path.basename(path) + " (SD County ROV precinct canvass, official final)"
     rows, seen, contests = [], 0, []
     for i in range(1, wb.nsheets):
         sh = wb.sheet_by_index(i)
