@@ -56,7 +56,7 @@ def parse_contest(sh):
     cast = int(float(row[3])) if row[3] != "" else None
     reg = int(float(row[2])) if row[2] != "" else None
     cands = [(name, int(float(row[j]))) for j, name in cand_cols if row[j] != ""]
-    m = re.search(r"Vote For (\d+)", title, re.I)
+    m = re.search(r"Vote For (\d+)", title, re.IGNORECASE)
     seats = int(m.group(1)) if m else 1
     date = ""
     for c in sh.row_values(1):
