@@ -115,7 +115,6 @@ def main(path, out_csv, needle, date, etype, seats_override=None):
 
         cast, cand = tally(gp)
         named = cand[[not is_wi(n) for n in cand.index]]
-        wi = cand[[is_wi(n) for n in cand.index]]
         total = int(cand.sum())  # official 'Total Votes' includes write-ins
         check = ""
         if len(ge):
