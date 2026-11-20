@@ -18,6 +18,7 @@ Usage:
 """
 
 import csv
+import os
 import re
 import sys
 from datetime import datetime
@@ -276,7 +277,7 @@ def to_rows(date, etype, c, src):
 
 def main(path, out_csv, needle):
     date, etype, contests = parse_pdf(path)
-    src = path.split("/")[-1] + " (SD County ROV bulletin)"
+    src = os.path.basename(path) + " (SD County ROV bulletin)"
     rows, n = [], 0
     for c in contests:
         u = c["title"]
@@ -288,7 +289,7 @@ def main(path, out_csv, needle):
         w.writerow(COLS)
         w.writerows(rows)
     print(
-        f"{path.split('/')[-1]}: parsed {len(contests)} contests; kept {n} matching '{needle}' -> {out_csv}"
+        f"{os.path.basename(path)}: parsed {len(contests)} contests; kept {n} matching '{needle}' -> {out_csv}"
     )
 
 
