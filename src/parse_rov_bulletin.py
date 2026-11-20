@@ -20,6 +20,7 @@ Usage:
 import csv
 import re
 import sys
+from datetime import datetime
 
 import pdfplumber
 
@@ -54,13 +55,17 @@ VOTEFOR = re.compile(r"^Vote For\s+(\d+)$")
 NPREC = re.compile(r"^Number of Precincts\s+(\d+)$")
 TIMES = re.compile(r"^Times Counted\s+(\d[\d,]*)\s*/\s*(\d[\d,]*)")
 PRECREP = re.compile(r"^Precincts Reporting")
+DATE_PAT = rf"(?:{MONTHS}) \d{{1,2}}, \d{{4}}"
+WEEKDAY = r"(?:(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, )?"
+DATE_RE = re.compile(DATE_PAT)
 HEADER = re.compile(
     r"^(County of San Diego|.*(General|Primary|Statewide) Election|Official Results|\(San Diego|"
     r"Registered( Turnout)?$|Voters$|Turnout$|Total Registration|Mail \d|Polls \d|Vote Centers \d|"
     r"Printed:|Date:|Time:|Page[: ]|Num\. Report|Registered Voters|Portion Only|"
-    r"((Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, )?(%s) \d{1,2}, \d{4}|Gubernatorial|Presidential|Only\)|\(San Diego Portion)"
-    % MONTHS,
-    re.I,
+    + WEEKDAY
+    + DATE_PAT
+    + r"|Gubernatorial|Presidential|Only\)|\(San Diego Portion)",
+    re.IGNORECASE,
 )
 
 
@@ -117,10 +122,8 @@ def parse_pdf(path):
     pending, cur, name_buf = [], None, []
     with pdfplumber.open(path) as pdf:
         head = pdf.pages[0].extract_text() or ""
-        m = re.search(r"(%s) (\d{1,2}), (\d{4})" % MONTHS, head)
+        m = DATE_RE.search(head)
         if m:
-            from datetime import datetime
-
             date = datetime.strptime(m.group(0), "%B %d, %Y").strftime("%Y-%m-%d")
         if "primary" in head.lower():
             etype = "primary"
@@ -156,8 +159,8 @@ def parse_pdf(path):
                 pending, name_buf = [], []
                 if NPREC.match(line):
                     continue
-                if VOTEFOR.match(line):
-                    cur["seats"] = int(VOTEFOR.match(line).group(1))  # type: ignore
+                if v0 := VOTEFOR.match(line):
+                    cur["seats"] = int(v0.group(1))
                     continue
                 # fall through to candidate handling below
             else:
