@@ -1,2 +1,4 @@
 data/raw/
 /.venv/
+/src/__pycache__/
+/out
