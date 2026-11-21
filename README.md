@@ -48,7 +48,7 @@ each statement to the races behind it.
 Oceanside's council was elected at-large through 2016. The council voted in May 2017 to move to
 district elections, under the threat of a lawsuit. Districts 1 and 2 were first elected in 2018 and
 Districts 3 and 4 in 2020, which completed the change. The mayor, clerk and treasurer remain elected
-citywide. Sources: KPBS, "Oceanside begins move to citywide district elections" (May 4, 2017),
+citywide. Sources: KPBS, "Oceanside begins move from citywide district elections" (May 4, 2017),
 https://kpbs.org/news/politics/2017/05/04/oceanside-begins-move-citywide-district-elections ; Patch,
 Oceanside 2020 council election coverage,
 https://patch.com/california/oceanside-camppendleton/oceanside-city-council-election-2020-10-compete-2-seats
@@ -56,12 +56,11 @@ https://patch.com/california/oceanside-camppendleton/oceanside-city-council-elec
 ## Data
 
 All results come from the San Diego County Registrar of Voters (https://www.sdvote.com), from the
-post-election "Official Results" reports. Only November general elections are included. (The one
-primary file checked, June 2018, had no Oceanside city races.)
+post-election "Official Results" reports. Only November general elections are included.
 
 | Election | Primary source | Second source for cross-check |
 |---|---|---|
-| 2012, 2014, 2016 | Results bulletin (PDF) | None (single source) |
+| 2012, 2014, 2016 | Results bulletin (PDF) | None |
 | 2018 | Precinct canvass text file | Results bulletin (PDF) |
 | 2020, 2022, 2024 | Statement of votes spreadsheet (XLS) | Results bulletin (PDF) |
 
