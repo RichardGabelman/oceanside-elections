@@ -145,7 +145,7 @@ formats; `crosscheck_bulletins.py` compares two sources race by race.
 > 2024. The analysis covers 17 contested single-seat city races; at-large vote-for-two council races
 > (2012, 2014, 2016) and unopposed races are excluded because their vote shares are not comparable. The
 > 2026 election is excluded because it is not yet certified. Data, code and charts are available at
-> [TODO: repository URL].
+> https://github.com/RichardGabelman/oceanside-elections
 
 ## Charts
 
