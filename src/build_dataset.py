@@ -17,8 +17,9 @@ What it does, in order:
 
 Raw files are expected in one folder per election year, e.g. data/raw/2012/, data/raw/2018/
 (a flat data/raw/ folder also works). Edit SOURCES when you add an election. File patterns
-are globs, so a download-date suffix in a file name does not matter, but each pattern must
-match exactly one file within that year's folder.
+are globs, so a download-date suffix does not matter, and the * between words means spaces,
+underscores or no separator at all all match. Each pattern must match exactly one file within
+that year's folder.
 """
 
 import argparse
@@ -29,10 +30,10 @@ import sys
 from collections import defaultdict
 
 import pandas as pd
-import parse_rov_cv_txt as pc
 
 import crosscheck_bulletins as cc
 import parse_rov_bulletin as pb
+import parse_rov_cv_txt as pc
 import parse_rov_xls as px
 
 # Fail early, with a clear message, if an older copy of a helper script is in the folder.
@@ -67,19 +68,19 @@ SOURCES = [
     {
         "year": 2020,
         "type": "xls",
-        "pattern": "OfficialFinalStatementofVotesCast2020PG*.xls",
+        "pattern": "Official*Final*Statement*of*Votes*Cast*2020*PG*.xls",
         "bulletin": "202011bull*.pdf",
     },
     {
         "year": 2022,
         "type": "xls",
-        "pattern": "OfficialFinalStatementofVotesCast202211*.xls",
+        "pattern": "Official*Final*Statement*of*Votes*Cast*202211*.xls",
         "bulletin": "202211bull*.pdf",
     },
     {
         "year": 2024,
         "type": "xls",
-        "pattern": "Official_Final_Statement_of_Votes_Case_202411*.xls",
+        "pattern": "Official*Final*Statement*of*Votes*Case*202411*.xls",
         "bulletin": "202411bull*.pdf",
     },
 ]
@@ -107,9 +108,15 @@ def find_one(raw, pattern, year):
         hits = sorted(glob.glob(os.path.join(raw, "**", pattern), recursive=True))
         where = raw
     if len(hits) != 1:
+        present = sorted(
+            os.path.relpath(f, where)
+            for f in glob.glob(os.path.join(where, "**", "*"), recursive=True)
+            if os.path.isfile(f)
+        )
         sys.exit(
-            f"Expected exactly one file matching {pattern!r} under {where!r}, "
-            f"found {len(hits)}: {hits}"
+            f"Expected exactly one file matching {pattern!r} under {where!r}, found {len(hits)}: {hits}\n"
+            f"Files actually in that folder: {present[:25] or 'none (is the folder empty or misnamed?)'}\n"
+            "Fix the file name or edit the matching pattern in SOURCES at the top of build_dataset.py."
         )
     return hits[0]
 
