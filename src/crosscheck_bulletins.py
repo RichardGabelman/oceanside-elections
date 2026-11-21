@@ -8,6 +8,7 @@ Compared per race: candidate votes (matched on vote count, then last name), race
 number of named candidates, seats_up, and ballots_cast where both sources have it."""
 
 import sys
+
 import pandas as pd
 
 
@@ -25,7 +26,7 @@ def prepare(df):
     d["votes"] = d["votes"].astype(int)
     d["key"] = [
         race_key(a, b, c)
-        for a, b, c in zip(d["election_date"], d["office"], d["district"])
+        for a, b, c in zip(d["election_date"], d["office"], d["district"], strict=True)
     ]
     return d
 
@@ -45,8 +46,8 @@ def crosscheck(master, bulletin):
             probs.append("race missing from master")
         else:
             mn = m[m["is_write_in"] != "yes"]
-            mv = dict(zip(mn["candidate_name"].map(last), mn["votes"]))
-            bv = dict(zip(g["candidate_name"].map(last), g["votes"]))
+            mv = dict(zip(mn["candidate_name"].map(last), mn["votes"], strict=True))
+            bv = dict(zip(g["candidate_name"].map(last), g["votes"], strict=True))
             if sorted(mv.values()) != sorted(bv.values()):
                 probs.append(
                     f"vote lists differ: master {sorted(mv.values())} vs bulletin {sorted(bv.values())}"

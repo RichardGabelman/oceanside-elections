@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Rebuild oceanside_races.csv from the raw San Diego County ROV files.
 
 Run from the folder that holds the parser scripts:
@@ -265,7 +264,7 @@ def compare(all_rows, old_path):
         f"  rows in rebuild only: {len(only_new)} | rows in existing only: {len(only_old)} | in both: {len(both)}"
     )
     clean = True
-    for col in [c for c in COLS if c not in key + ["notes"]]:
+    for col in [c for c in COLS if c not in [*key, "notes"]]:
         n = int((both[f"{col}_new"] != both[f"{col}_old"]).sum())
         if n:
             clean = False
