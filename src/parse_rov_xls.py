@@ -1,10 +1,11 @@
-"""Parse a San Diego County ROV 'Official Final Statement of Votes' (.xls) into the
+"""Parse a San Diego County ROV 'Official Final Statement of Votes' (.xls or .xlsx) into the
 long-format schema used in oceanside_races_template.csv.
 
-Layout assumed (Nov 2024 file): sheet 0 is a document map; every other sheet is one
-contest. Row 4 col 2 holds the contest title, row 5 holds candidate names in columns
-7+, and a row whose first cell is 'Contest Total' holds registered voters (col 2),
-voters cast (col 3) and each candidate's final votes.
+Layout (2020 to 2026 files): sheet 0 is a document map; every other sheet is one contest.
+Row 4 col 2 holds the contest title, row 5 holds candidate names (the 2026 file also has a
+'Total Votes' header, which is not a candidate), and a row whose first cell is 'Contest
+Total' holds registered voters (col 2), voters cast (col 3) and each candidate's final votes.
+Legacy .xls files are read with xlrd; .xlsx files with openpyxl.
 """
 
 import csv
@@ -14,6 +15,7 @@ import sys
 from datetime import datetime
 
 import xlrd
+from openpyxl import load_workbook
 
 COLS = [
     "election_date",
@@ -42,11 +44,80 @@ def clean(s):
     return re.sub(r"\s+", " ", str(s)).strip()
 
 
+NON_CANDIDATE_HEADERS = {
+    "total votes",
+    "registered voters",
+    "voters cast",
+    "turnout (%)",
+}
+
+
+class _Sheet:
+    """Minimal xlrd-like view over rows read with openpyxl (None becomes '')."""
+
+    def __init__(self, rows):
+        width = max((len(r) for r in rows), default=0)
+        self._rows = [
+            ["" if c is None else c for c in r] + [""] * (width - len(r)) for r in rows
+        ]
+        self.nrows = len(self._rows)
+
+    def cell_value(self, r, c):
+        return self._rows[r][c] if c < len(self._rows[r]) else ""
+
+    def row_values(self, r):
+        return list(self._rows[r])
+
+
+class _XlsBook:
+    def __init__(self, path):
+        self._wb = xlrd.open_workbook(path, on_demand=True)
+        self.nsheets = self._wb.nsheets
+
+    def title(self, i):
+        sh = self._wb.sheet_by_index(i)
+        return clean(sh.cell_value(4, 2)) if sh.nrows > 5 else ""
+
+    def sheet(self, i):
+        return self._wb.sheet_by_index(i)
+
+    def release(self, i):
+        self._wb.unload_sheet(i)
+
+
+class _XlsxBook:
+    def __init__(self, path):
+        self._wb = load_workbook(path, read_only=True, data_only=True)
+        self._names = self._wb.sheetnames
+        self.nsheets = len(self._names)
+
+    def title(self, i):
+        ws = self._wb[self._names[i]]
+        row = next(ws.iter_rows(min_row=5, max_row=5, values_only=True), ())
+        return clean(row[2]) if len(row) > 2 and row[2] is not None else ""
+
+    def sheet(self, i):
+        return _Sheet(list(self._wb[self._names[i]].iter_rows(values_only=True)))
+
+    def release(self, i):
+        pass
+
+
+def open_book(path):
+    return (
+        _XlsxBook(path) if path.lower().endswith((".xlsx", ".xlsm")) else _XlsBook(path)
+    )
+
+
 def parse_contest(sh):
     title = clean(sh.cell_value(4, 2))
     title = re.sub(r"^\d+\s+", "", title)  # drop leading '1 '
     hdr = sh.row_values(5)
-    cand_cols = [(j, clean(v)) for j, v in enumerate(hdr) if j >= 7 and clean(v)]
+    cand_cols = [
+        (j, clean(v))
+        for j, v in enumerate(hdr)
+        if j >= 7 and clean(v) and clean(v).lower() not in NON_CANDIDATE_HEADERS
+    ]
     total_row = next(
         (i for i in range(sh.nrows) if clean(sh.cell_value(i, 0)) == "Contest Total"),
         None,
@@ -144,19 +215,18 @@ def to_rows(c, source, notes_extra=""):
 
 
 def main(path, out_csv, needle):
-    wb = xlrd.open_workbook(path, on_demand=True)
+    book = open_book(path)
     src = os.path.basename(path) + " (SD County ROV precinct canvass, official final)"
     rows, seen, contests = [], 0, []
-    for i in range(1, wb.nsheets):
-        sh = wb.sheet_by_index(i)
-        title = clean(sh.cell_value(4, 2)) if sh.nrows > 5 else ""
+    for i in range(1, book.nsheets):
+        title = book.title(i)
         if needle.upper() not in title.upper() or "MEASURE" in title.upper():
-            wb.unload_sheet(i)
+            book.release(i)
             continue
-        c = parse_contest(sh)
+        c = parse_contest(book.sheet(i))
         if c:
             contests.append(c)
-        wb.unload_sheet(i)
+        book.release(i)
     for c in merge_split(contests):
         extra = (
             "Contest split across 2 sheets in source; merged (same precincts, registered and cast)."
