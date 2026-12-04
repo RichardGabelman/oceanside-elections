@@ -82,10 +82,21 @@ SOURCES = [
         "pattern": "Official*Final*Statement*of*Votes*Case*202411*.xls",
         "bulletin": "202411bull*.pdf",
     },
+    # 2026: .xlsx spreadsheet; the bulletin PDF is a scan, so its Oceanside races were keyed by hand
+    {
+        "year": 2026,
+        "type": "xls",
+        "pattern": "Official*Final*Statement*of*Votes*Cast*202611*.xls*",
+        "bulletin_manual": "2026*bulletin*manual*.csv",
+    },
 ]
 
 CHECKED = (
     "Cross-checked against the election's bulletin PDF "
+    "(candidate votes, race total, candidate count, seats_up)."
+)
+CHECKED_MANUAL = (
+    "Cross-checked against the election's bulletin PDF, a scanned image keyed by hand "
     "(candidate votes, race total, candidate count, seats_up)."
 )
 SINGLE = "Single source (bulletin PDF); internal consistency checks only."
@@ -193,10 +204,16 @@ def annotate_single_source(rows, src):
 
 def annotate_cross_checked(rows, src, raw, work):
     """XLS / cv years: compare with the same election's bulletin; return failure messages."""
-    bulletin_path = find_one(raw, src["bulletin"], src["year"])
-    out = os.path.join(work, f"{src['year']}_bulletin_check.csv")
-    pb.main(bulletin_path, out, NEEDLE)
-    results = cc.crosscheck(frame(rows), frame(read_rows(out)))
+    if "bulletin_manual" in src:
+        # scanned bulletin with no text layer: compare against a hand-keyed CSV in the same schema
+        check_rows = read_rows(find_one(raw, src["bulletin_manual"], src["year"]))
+    else:
+        bulletin_path = find_one(raw, src["bulletin"], src["year"])
+        out = os.path.join(work, f"{src['year']}_bulletin_check.csv")
+        pb.main(bulletin_path, out, NEEDLE)
+        check_rows = read_rows(out)
+    results = cc.crosscheck(frame(rows), frame(check_rows))
+    tag = CHECKED_MANUAL if "bulletin_manual" in src else CHECKED
     fails = {key: probs for key, probs in results if probs}
     for r in rows:
         key = race_of(r)
@@ -205,7 +222,7 @@ def annotate_cross_checked(rows, src, raw, work):
                 r[IDX["notes"]], "CROSS-CHECK FAILED: " + "; ".join(fails[key])
             )
         else:
-            r[IDX["notes"]] = join_notes(r[IDX["notes"]], CHECKED)
+            r[IDX["notes"]] = join_notes(r[IDX["notes"]], tag)
     # a race the primary source has but the bulletin lacks is also worth knowing about
     seen = {key for key, _ in results}
     missing = sorted({race_of(r) for r in rows} - seen)
