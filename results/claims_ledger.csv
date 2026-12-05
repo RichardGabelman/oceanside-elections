@@ -1,0 +1,11 @@
+id,claim,value,races
+C1,11 of 19 contested single-seat city races from 2012 to 2026 were won with under 50% of the votes in the race,11/19,2012 Clerk | 2018 Council D1 | 2018 Council D2 | 2020 Council D3 | 2020 Council D4 | 2020 Mayor | 2022 Council D1 | 2024 Council D3 | 2024 Council D4 | 2024 Treasurer | 2026 Council D2
+C2a,District council races: 8 of 10 won with under 50%,8/10,2018 Council D1 | 2018 Council D2 | 2020 Council D3 | 2020 Council D4 | 2022 Council D1 | 2024 Council D3 | 2024 Council D4 | 2026 Council D2
+C2b,Citywide office races: 3 of 9 won with under 50%,3/9,2012 Clerk | 2020 Mayor | 2024 Treasurer
+C3,Races with three or more candidates: 11 of 13 won with under 50%,11/13,2012 Clerk | 2018 Council D1 | 2018 Council D2 | 2020 Council D3 | 2020 Council D4 | 2020 Mayor | 2022 Council D1 | 2024 Council D3 | 2024 Council D4 | 2024 Treasurer | 2026 Council D2
+C4,"Races with three or more candidates won with a majority: 2012 Mayor (Jim Wood, 54.1%, 3 candidates); 2016 Mayor (Jim Wood, 63.1%, 5 candidates)",2,2012 Mayor | 2016 Mayor
+C5,Two-candidate races: 6 of 6 won with a majority,6/6,2016 Treasurer | 2018 Treasurer | 2020 Clerk | 2022 Council D2 | 2024 Mayor | 2026 Council D1
+C6,"Lowest winning share: 2020 Mayor, Esther C. Sanchez with 29.4% in a 12-candidate field",29.4%,2020 Mayor
+C7,"Narrowest margin: 2024 Mayor, Esther Sanchez over Ryan Keim by 0.3 points (232 votes)",0.3 pts,2024 Mayor
+C8,Median winning share across all 19 races: 45.1%,45.1%,2012 Clerk | 2012 Mayor | 2016 Mayor | 2016 Treasurer | 2018 Council D1 | 2018 Council D2 | 2018 Treasurer | 2020 Clerk | 2020 Council D3 | 2020 Council D4 | 2020 Mayor | 2022 Council D1 | 2022 Council D2 | 2024 Council D3 | 2024 Council D4 | 2024 Mayor | 2024 Treasurer | 2026 Council D1 | 2026 Council D2
+C9,"Excluded from the analysis: 3 vote-for-N races (2012 Council, 2014 Council, 2016 Council) and 4 unopposed races (2012 Treasurer, 2016 Clerk, 2020 Treasurer, 2024 Clerk)",3+4,

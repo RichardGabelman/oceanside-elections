@@ -1,0 +1,16 @@
+scenario,races,under_50,pct_under_50,note
+Baseline: winner's share of votes in the race,19,11,57.9,
+Named candidates only (write-ins removed from denominator),19,11,57.9,Write-ins are 0.1% to 0.7% of votes where itemized or implied.
+Share of ballots cast (races with ballots cast on file),17,14,82.4,Counts ballots with no vote in the race as non-support; unavailable for 2012 and 2014.
+Excluding mayor's races,15,10,66.7,
+District council races only,10,8,80.0,
+Citywide offices only,9,3,33.3,
+2018 onward (district era),15,10,66.7,
+Before 2018,4,1,25.0,
+Dropping 2012,17,10,58.8,
+Dropping 2016,17,11,64.7,
+Dropping 2018,16,9,56.2,
+Dropping 2020,15,8,53.3,
+Dropping 2022,17,10,58.8,
+Dropping 2024,15,8,53.3,
+Dropping 2026,17,10,58.8,

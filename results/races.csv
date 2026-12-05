@@ -1,0 +1,20 @@
+year,election_date,office,district,label,race_type,candidates,winner,winner_votes,runner_up,runner_up_votes,total_votes,share_votes,runner_up_share,margin_pts,under_50,share_named_only,ballots_cast,share_ballots
+2012,2012-11-06,City Clerk,,2012 Clerk,citywide office,6,Zack Beck,14395,Jerry L. Salyer,10832,48437,29.719,22.363,7.356,True,29.775,,
+2012,2012-11-06,Mayor,,2012 Mayor,citywide office,3,Jim Wood,30844,Jerry M. Kern,17309,57020,54.093,30.356,23.737,False,54.162,,
+2016,2016-11-08,Mayor,,2016 Mayor,citywide office,5,Jim Wood,39573,Jim Gibson,14734,62762,63.052,23.476,39.576,False,63.14,72291.0,54.741
+2016,2016-11-08,Treasurer,,2016 Treasurer,citywide office,2,Gary M. Ernst,29622,Nadine Scott,27766,57512,51.506,48.279,3.227,False,51.617,72291.0,40.976
+2018,2018-11-06,City Council,1,2018 Council D1,district council,4,Esther C. Sanchez,4137,Chuck Lowery,3808,11415,36.242,33.36,2.882,True,36.356,12937.0,31.978
+2018,2018-11-06,City Council,2,2018 Council D2,district council,5,Chris Rodriguez,5610,Dana Corso,3449,13043,43.012,26.443,16.568,True,43.127,14798.0,37.911
+2018,2018-11-06,Treasurer,,2018 Treasurer,citywide office,2,Victor Roy,28869,Rafe E. Trickey Jr.,22588,51745,55.791,43.653,12.138,False,56.103,65312.0,44.202
+2020,2020-11-03,City Clerk,,2020 Clerk,citywide office,2,Zeb Navarro,48690,Laura Richardson Bassett,27153,75843,64.198,35.802,28.397,False,64.198,89419.0,54.452
+2020,2020-11-03,City Council,3,2020 Council D3,district council,6,Ryan Keim,8759,Shari Mackin,8042,22915,38.224,35.095,3.129,True,38.224,26246.0,33.373
+2020,2020-11-03,City Council,4,2020 Council D4,district council,4,Peter Weiss,9837,Jane Marshall,5888,21788,45.149,27.024,18.125,True,45.149,24298.0,40.485
+2020,2020-11-03,Mayor,,2020 Mayor,citywide office,12,Esther C. Sanchez,24423,Christopher Rodriguez,15345,83116,29.384,18.462,10.922,True,29.384,89419.0,27.313
+2022,2022-11-08,City Council,1,2022 Council D1,district council,5,Eric Joyce,4780,Kori Jensen,4005,11821,40.437,33.88,6.556,True,40.437,13324.0,35.875
+2022,2022-11-08,City Council,2,2022 Council D2,district council,2,Richard Robinson,6316,Daniel Dominguez,5499,11815,53.457,46.543,6.915,False,53.457,13193.0,47.874
+2024,2024-11-05,City Council,3,2024 Council D3,district council,4,Jimmy Figueroa,10250,Laura Bassett,8804,21566,47.529,40.824,6.705,True,47.529,24638.0,41.602
+2024,2024-11-05,City Council,4,2024 Council D4,district council,3,Peter Weiss,8995,Amber Kae Niuatoa,5810,19924,45.147,29.161,15.986,True,45.147,22347.0,40.251
+2024,2024-11-05,Mayor,,2024 Mayor,citywide office,2,Esther Sanchez,39100,Ryan Keim,38868,77968,50.149,49.851,0.298,False,50.149,84166.0,46.456
+2024,2024-11-05,Treasurer,,2024 Treasurer,citywide office,3,Phyllis Dominguez,24843,Victor Roy,23849,70346,35.315,33.902,1.413,True,35.315,84166.0,29.517
+2026,2026-11-03,City Council,1,2026 Council D1,district council,2,Eric Joyce,8745,Michael Cline,5287,14032,62.322,37.678,24.644,False,62.322,15541.0,56.271
+2026,2026-11-03,City Council,2,2026 Council D2,district council,5,Richard Robinson,5520,Emily Gonzales,5246,14507,38.051,36.162,1.889,True,38.051,16357.0,33.747

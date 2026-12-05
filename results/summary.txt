@@ -1,0 +1,83 @@
+NUMBERS FOR THE DRAFT (each is traceable in claims_ledger.csv)
+
+  C1: 11 of 19 contested single-seat city races from 2012 to 2026 were won with under 50% of the votes in the race
+  C2a: District council races: 8 of 10 won with under 50%
+  C2b: Citywide office races: 3 of 9 won with under 50%
+  C3: Races with three or more candidates: 11 of 13 won with under 50%
+  C4: Races with three or more candidates won with a majority: 2012 Mayor (Jim Wood, 54.1%, 3 candidates); 2016 Mayor (Jim Wood, 63.1%, 5 candidates)
+  C5: Two-candidate races: 6 of 6 won with a majority
+  C6: Lowest winning share: 2020 Mayor, Esther C. Sanchez with 29.4% in a 12-candidate field
+  C7: Narrowest margin: 2024 Mayor, Esther Sanchez over Ryan Keim by 0.3 points (232 votes)
+  C8: Median winning share across all 19 races: 45.1%
+  C9: Excluded from the analysis: 3 vote-for-N races (2012 Council, 2014 Council, 2016 Council) and 4 unopposed races (2012 Treasurer, 2016 Clerk, 2020 Treasurer, 2024 Clerk)
+
+BY RACE TYPE
+           group  races  under_50  pct_under_50  median_share  lowest_share  highest_share  mean_candidates
+ citywide office      9         3          33.3          51.5          29.4           64.2              4.1
+district council     10         8          80.0          44.1          36.2           62.3              4.0
+
+BY FIELD SIZE
+               group  races  under_50  pct_under_50  median_share  lowest_share  highest_share  mean_candidates
+        2 candidates      6         0           0.0          54.6          50.1           64.2              2.0
+   3 to 4 candidates      6         5          83.3          45.1          35.3           54.1              3.5
+5 or more candidates      7         6          85.7          38.2          29.4           63.1              6.3
+
+BY YEAR
+ group  races  under_50  pct_under_50  median_share  lowest_share  highest_share  mean_candidates
+  2012      2         1          50.0          41.9          29.7           54.1              4.5
+  2016      2         0           0.0          57.3          51.5           63.1              3.5
+  2018      3         2          66.7          43.0          36.2           55.8              3.7
+  2020      4         3          75.0          41.7          29.4           64.2              6.0
+  2022      2         1          50.0          46.9          40.4           53.5              3.5
+  2024      4         3          75.0          46.3          35.3           50.1              3.0
+  2026      2         1          50.0          50.2          38.1           62.3              3.5
+
+WITHIN 5 POINTS OF 50%
+          label           winner  candidates  share_votes
+2024 Council D4      Peter Weiss           3        45.15
+2020 Council D4      Peter Weiss           4        45.15
+2024 Council D3   Jimmy Figueroa           4        47.53
+     2024 Mayor   Esther Sanchez           2        50.15
+ 2016 Treasurer    Gary M. Ernst           2        51.51
+2022 Council D2 Richard Robinson           2        53.46
+     2012 Mayor         Jim Wood           3        54.09
+
+ROBUSTNESS (does the headline survive other reasonable choices?)
+                                                  scenario  races  under_50  pct_under_50
+             Baseline: winner's share of votes in the race     19        11          57.9
+Named candidates only (write-ins removed from denominator)     19        11          57.9
+   Share of ballots cast (races with ballots cast on file)     17        14          82.4
+                                   Excluding mayor's races     15        10          66.7
+                               District council races only     10         8          80.0
+                                     Citywide offices only      9         3          33.3
+                                2018 onward (district era)     15        10          66.7
+                                               Before 2018      4         1          25.0
+                                             Dropping 2012     17        10          58.8
+                                             Dropping 2016     17        11          64.7
+                                             Dropping 2018     16         9          56.2
+                                             Dropping 2020     15         8          53.3
+                                             Dropping 2022     17        10          58.8
+                                             Dropping 2024     15         8          53.3
+                                             Dropping 2026     17        10          58.8
+
+RANKED, LOWEST WINNING SHARE FIRST
+          label            winner  candidates  share_votes
+     2020 Mayor Esther C. Sanchez          12        29.38
+     2012 Clerk         Zack Beck           6        29.72
+ 2024 Treasurer Phyllis Dominguez           3        35.32
+2018 Council D1 Esther C. Sanchez           4        36.24
+2026 Council D2  Richard Robinson           5        38.05
+2020 Council D3         Ryan Keim           6        38.22
+2022 Council D1        Eric Joyce           5        40.44
+2018 Council D2   Chris Rodriguez           5        43.01
+2024 Council D4       Peter Weiss           3        45.15
+2020 Council D4       Peter Weiss           4        45.15
+2024 Council D3    Jimmy Figueroa           4        47.53
+     2024 Mayor    Esther Sanchez           2        50.15
+ 2016 Treasurer     Gary M. Ernst           2        51.51
+2022 Council D2  Richard Robinson           2        53.46
+     2012 Mayor          Jim Wood           3        54.09
+ 2018 Treasurer        Victor Roy           2        55.79
+2026 Council D1        Eric Joyce           2        62.32
+     2016 Mayor          Jim Wood           5        63.05
+     2020 Clerk       Zeb Navarro           2        64.20
