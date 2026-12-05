@@ -1,6 +1,6 @@
 """Analyze the Oceanside elections dataset and produce every number and chart for the piece.
 
-    python analyze.py --data ../data/oceanside_races.csv --out ../out/analysis
+    python analyze.py --data ../data/oceanside_races.csv --out ../results
 
 Analysis set: single-seat races with two or more candidates. One row per race, built from
 the winner's row. Excluded and reported: vote-for-N races (shares are not comparable with
@@ -25,6 +25,8 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 plt.switch_backend("Agg")  # headless: write files, never open a window
+# Deterministic SVG ids, so regenerating the charts does not create noisy git diffs
+plt.rcParams["svg.hashsalt"] = "oceanside-elections"
 
 # Colours from the Okabe-Ito colour-blind-safe palette (Okabe & Ito 2008; popularised by
 # Wong 2011, Nature Methods): blue #0072B2 and vermillion #D55E00.
@@ -330,10 +332,11 @@ def chart_winning_shares(races, out_base):
         fontsize=13,
         fontweight="bold",
     )
+    y0, y1 = int(races["year"].min()), int(races["year"].max())
     fig.text(
         0.02,
         0.925,
-        "Winning share in each contested single-seat race, 2012 to 2024, lowest to highest",
+        f"Winning share in each contested single-seat race, {y0} to {y1}, lowest to highest",
         fontsize=10,
     )
     fig.legend(
@@ -413,8 +416,8 @@ def chart_share_vs_candidates(races, out_base):
 
 
 def save(fig, out_base):
-    fig.savefig(out_base + ".png", dpi=200)
-    fig.savefig(out_base + ".svg")
+    fig.savefig(out_base + ".png", dpi=200, metadata={"Software": None})
+    fig.savefig(out_base + ".svg", metadata={"Date": None})
     plt.close(fig)
 
 
@@ -422,7 +425,7 @@ def save(fig, out_base):
 def main():
     ap = argparse.ArgumentParser(description="Analyze the Oceanside elections dataset.")
     ap.add_argument("--data", default="data/oceanside_races.csv")
-    ap.add_argument("--out", default="out/analysis")
+    ap.add_argument("--out", default="results")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
