@@ -1,4 +1,10 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Intermediate files written by build_dataset.py (regenerated each run)
+out/
+
+# Raw Registrar downloads are not redistributed (see README).
 data/raw/
-/.venv/
-/src/__pycache__/
-/out
