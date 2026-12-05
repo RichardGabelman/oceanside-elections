@@ -83,6 +83,7 @@ SOURCES = [
         "bulletin": "202411bull*.pdf",
     },
     # 2026: .xlsx spreadsheet; the bulletin PDF is a scan, so its Oceanside races were keyed by hand
+    # into data/manual/2026_oceanside_bulletin_manual.csv (committed to the repo, not a Registrar file)
     {
         "year": 2026,
         "type": "xls",
@@ -105,7 +106,7 @@ AT_LARGE = "At-large era: council was vote-for-2 citywide."
 
 
 # ----------------------------------------------------------------------------- helpers
-def find_one(raw, pattern, year):
+def find_one(raw, pattern, year, hint=""):
     """Find the single file matching `pattern` for `year`.
 
     Looks in <raw>/<year>/ first (one folder per election year); if that folder does not
@@ -127,8 +128,28 @@ def find_one(raw, pattern, year):
             f"Expected exactly one file matching {pattern!r} under {where!r}, found {len(hits)}: {hits}\n"
             f"Files actually in that folder: {present[:25] or 'none (is the folder empty or misnamed?)'}\n"
             "Fix the file name or edit the matching pattern in SOURCES at the top of build_dataset.py."
+            + (f"\n{hint}" if hint else "")
         )
     return hits[0]
+
+
+def find_manual(manual, raw, pattern, year):
+    """Hand-keyed check files live in the manual folder (committed to the repository).
+    Falls back to that year's raw folder if the file was put there instead."""
+    hits = sorted(glob.glob(os.path.join(manual, "**", pattern), recursive=True))
+    if len(hits) == 1:
+        return hits[0]
+    if len(hits) > 1:
+        sys.exit(
+            f"Expected one file matching {pattern!r} under {manual!r}, found {len(hits)}: {hits}"
+        )
+    return find_one(
+        raw,
+        pattern,
+        year,
+        hint=f"Hand-keyed check files belong in {manual!r}. Copy the file named like {pattern!r} "
+        "from the repository's data/manual/ folder there.",
+    )
 
 
 def read_rows(path):
@@ -202,11 +223,13 @@ def annotate_single_source(rows, src):
             r[IDX["notes"]] = join_notes(*parts)
 
 
-def annotate_cross_checked(rows, src, raw, work):
+def annotate_cross_checked(rows, src, raw, work, manual):
     """XLS / cv years: compare with the same election's bulletin; return failure messages."""
     if "bulletin_manual" in src:
         # scanned bulletin with no text layer: compare against a hand-keyed CSV in the same schema
-        check_rows = read_rows(find_one(raw, src["bulletin_manual"], src["year"]))
+        check_rows = read_rows(
+            find_manual(manual, raw, src["bulletin_manual"], src["year"])
+        )
     else:
         bulletin_path = find_one(raw, src["bulletin"], src["year"])
         out = os.path.join(work, f"{src['year']}_bulletin_check.csv")
@@ -310,9 +333,14 @@ def main():
         "--work", default="out", help="folder for intermediate per-election CSVs"
     )
     ap.add_argument(
+        "--manual",
+        help="folder with hand-keyed check files (default: a folder named 'manual' next to --raw)",
+    )
+    ap.add_argument(
         "--compare", help="existing dataset to diff against (all columns except notes)"
     )
     a = ap.parse_args()
+    manual = a.manual or os.path.join(os.path.dirname(os.path.abspath(a.raw)), "manual")
 
     os.makedirs(a.work, exist_ok=True)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
@@ -323,7 +351,7 @@ def main():
         if src["type"] == "bulletin":
             annotate_single_source(rows, src)
         else:
-            failures += annotate_cross_checked(rows, src, a.raw, a.work)
+            failures += annotate_cross_checked(rows, src, a.raw, a.work, manual)
         all_rows += rows
 
     all_rows.sort(key=sort_key)
