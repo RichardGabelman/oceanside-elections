@@ -5,29 +5,34 @@ can take office with well under half the vote. This repository collects the offi
 Oceanside city election in the November general elections from 2012 to 2024, measures how often that
 happened, and publishes the data, code and charts so anyone can check the work.
 
-Last updated: November 20, 2026. Results are certified through the November 2024 election. The
-November 2026 election is not certified yet (the county expects to certify on December 3, 2026), so it
-is not included. It will be added after certification.
+Last updated: December 3, 2026.
 
 ## Main findings
 
-Across 17 contested single-seat city races from 2012 to 2024:
-
-- **10 of 17 (59%)** were won with under 50% of the votes cast in the race. The median winning share
+Across 19 contested single-seat city races from 2012 to 2026:
+ 
+- **11 of 19 (58%)** were won with under 50% of the votes cast in the race. The median winning share
   was 45.1%.
-- **District council races: 7 of 8** were won with under 50%. **Citywide offices** (mayor, clerk,
+- **District council races: 8 of 10** were won with under 50%. **Citywide offices** (mayor, clerk,
   treasurer): **3 of 9**.
-- **Field size matters.** All five two-candidate races were won with a majority. Of the 12 races with
-  three or more candidates, 10 were won with under 50%.
+- **Field size matters.** All six two-candidate races were won with a majority. Of the 13 races with
+  three or more candidates, 11 were won with under 50%.
 - **The two exceptions** among crowded races were both mayor's races won by the same candidate, Jim
   Wood (54.1% in 2012, 63.1% in 2016).
 - **Lowest winning share:** the 2020 mayor's race, 29.4% in a 12-candidate field. Second lowest: the
   2012 clerk's race, 29.7% in a 6-candidate field.
 - **Narrowest margin:** the 2024 mayor's race, decided by 232 votes (0.3 points).
 
-These are descriptive results from a small number of races. They show a pattern, not a cause, and no
-statistical tests are claimed. Re-run `analyze.py` to regenerate every number; `claims_ledger.csv` ties
-each statement to the races behind it.
+<br>
+
+![Horizontal bar chart of the winner's share of votes in each of 19 contested Oceanside city races from 2012 to 2026, sorted from lowest (29.4%, the 2020 mayor's race) to highest (64.2%, the 2020 clerk's race), with a dashed line at 50%. Eleven winners fall below the line.](results/chart_winning_shares.png)
+
+<br>
+
+Larger vector version: [results/chart_winning_shares.svg](results/chart_winning_shares.svg).
+ 
+These are descriptive results from a small number of races.
+
 
 ## Definitions
 
@@ -63,6 +68,7 @@ post-election "Official Results" reports. Only November general elections are in
 | 2012, 2014, 2016 | Results bulletin (PDF) | None |
 | 2018 | Precinct canvass text file | Results bulletin (PDF) |
 | 2020, 2022, 2024 | Statement of votes spreadsheet (XLS) | Results bulletin (PDF) |
+| 2026 | Statement of votes spreadsheet (XLSX) | Results bulletin (scanned PDF, Oceanside races keyed by hand) |
 
 `data/oceanside_races.csv` has one row per candidate per race: 96 rows, 24 races, 7 elections. Column
 definitions are in `data/data_dictionary.csv`. The `source` and `notes` columns on every row say where
@@ -80,25 +86,31 @@ oceanside-elections/
   README.md
   requirements.txt
   data/
-    raw/2012/ ... raw/2024/      original Registrar files, untouched
+    raw/2012/ ... raw/2026/      original Registrar files, untouched
+    manual/                      hand-keyed check files, committed to the repo
+                                 (2026_oceanside_bulletin_manual.csv)
     oceanside_races.csv          generated dataset
     data_dictionary.csv
   src/                           the scripts
-  out/                           generated tables and charts
+  results/                       generated tables and charts (committed)
+  out/                           intermediate build files (not committed)
 ```
 
 From `src/`:
 
 ```
 python build_dataset.py --raw ../data/raw --out ../data/oceanside_races.csv --work ../out
-python analyze.py --data ../data/oceanside_races.csv --out ../out/analysis
+python analyze.py --data ../data/oceanside_races.csv --out ../results
 ```
 
 - `build_dataset.py` parses every election, cross-checks each against its bulletin where a second
   source exists, validates the result and writes the dataset. It exits with an error if any check
-  fails. Add `--compare existing.csv` to diff against another copy of the dataset.
+  fails. It reads the hand-keyed files from `data/manual/` (change with `--manual`). Add `--compare existing.csv`
+  to diff against another copy of the dataset.
 - `analyze.py` builds the analysis set and writes the summary tables, a robustness table, the claims
   ledger and two charts.
+- `results/` is committed, so the charts and tables can be read without running anything. Re-run
+  `analyze.py` after any data change; its output is deterministic, so unchanged results produce no diff.
 - File name patterns for the raw files are listed in `SOURCES` at the top of `build_dataset.py`. To add
   an election, add one entry.
 
@@ -107,16 +119,20 @@ formats; `crosscheck_bulletins.py` compares two sources race by race.
 
 ## How the data was checked
 
-- **Cross-checks.** For 2018 to 2024, every race was compared with the same election's bulletin on
-  candidate votes, race total, candidate count and seats. All 15 races agree. (The 2018 comparison also
-  covers ballots cast.)
-- **Internal checks.** For every contest in all seven bulletins, the printed percentages match each
-  candidate's votes divided by the race total, and candidate votes never exceed the printed total.
+- **Cross-checks.** For 2018 to 2026, every race was compared with the same election's bulletin on
+  candidate votes, race total, candidate count and seats. All 17 races agree. (The 2018 comparison also
+  covers ballots cast.) The 2026 bulletin is a scanned image with no text layer, so its two Oceanside
+  races were keyed by hand (`data/manual/2026_oceanside_bulletin_manual.csv`, which is part of this repository and not a
+  Registrar download), with the printed percentages checked against the votes.
+- **Internal checks.** For all 1,369 contests in the seven text-based bulletins from 2012 to 2024 (not only Oceanside's), the
+  printed percentages match each candidate's votes divided by the race total, and candidate votes
+  never exceed the printed total.
 - **The 2020 mayor's race** appears on two sheets of the 2020 spreadsheet because of its 12 candidates.
   The two sheets share the same precincts and turnout and were merged; the bulletin prints it as a
   single 12-candidate contest with the same total (83,116 votes).
 - **Single-source years (2012, 2014, 2016)** rest on the bulletins alone. For 2012, the parsed rows were
   also compared by eye with the raw page text.
+
 
 ## Limitations
 
@@ -138,24 +154,26 @@ formats; `crosscheck_bulletins.py` compares two sources race by race.
 - **Robustness.** The share of races under 50% ranges from 54% to 67% when any single election year is
   dropped.
 
-## Methods note (footnote-length)
+## Methods note
 
 > Results are the winner's share of all votes counted in each race, from the San Diego County
 > Registrar of Voters' official post-election reports for the November general elections of 2012 to
-> 2024. The analysis covers 17 contested single-seat city races; at-large vote-for-two council races
+> 2026. The analysis covers 17 contested single-seat city races; at-large vote-for-two council races
 > (2012, 2014, 2016) and unopposed races are excluded because their vote shares are not comparable. The
 > 2026 election is excluded because it is not yet certified. Data, code and charts are available at
 > https://github.com/RichardGabelman/oceanside-elections
 
 ## Charts
-
-`out/analysis/chart_winning_shares` and `out/analysis/chart_share_vs_candidates` (PNG and SVG). Bar
+ 
+![Scatter chart of the winner's share of votes against the number of candidates in each contested race, with a dashed line at 50%. Races with two candidates are all above the line; most races with three or more candidates are below it.](results/chart_share_vs_candidates.png)
+ 
+Both charts are in `results/` as PNG and SVG (`chart_winning_shares`, `chart_share_vs_candidates`). Bar
 colors come from the Okabe-Ito color-blind-safe palette, and the label colors are chosen for readable
 contrast.
 
 ## License and contact
 
-MIT License
+MIT License for the code, the underlying results are public records of the San Diego County Registar of Voters
 
 Richard Gabelman
 contact@richardgabelman.com
