@@ -3,7 +3,7 @@
 Oceanside's city elections are nonpartisan, so one round of voting decides each race and the winner
 can take office with well under half the vote. This repository collects the official results of every
 Oceanside city election in the November general elections from 2012 to 2024, measures how often that
-happened, and publishes the data, code and charts so anyone can check the work.
+happened.
 
 Last updated: December 3, 2026.
 
@@ -30,8 +30,6 @@ Across 19 contested single-seat city races from 2012 to 2026:
 <br>
 
 Larger vector version: [results/chart_winning_shares.svg](results/chart_winning_shares.svg).
- 
-These are descriptive results from a small number of races.
 
 
 ## Definitions
@@ -139,17 +137,12 @@ formats; `crosscheck_bulletins.py` compares two sources race by race.
 - **Small sample.** There are 17 analyzed races. Treat the numbers as a description of Oceanside's
   experience, not a statistical estimate.
 - **Not causal.** The data show that crowded fields coincide with winners below 50%, not why.
-- **No incumbency information.** `is_incumbent` is blank. It may explain exceptions such as the two
-  Wood mayoral wins.
 - **Write-ins.** Nine races from 2012 to 2016 have printed totals slightly above the listed
   candidates' votes (0.08% to 0.65%), almost certainly unitemized write-ins. The 2018 totals include
   write-ins, while 2020 to 2024 totals count named candidates only. Using named candidates only changes
   no result.
 - **Ballots cast.** Per-race ballots cast is available only from 2016 on. Measured against all ballots
-  cast (so voters who skipped a race count as non-support), 13 of 15 races fall under 50%. This is shown
-  as a robustness check, not as the headline.
-- **Rounding near 50%.** The 2024 mayor's race is 50.15% as printed by the Registrar and 50.147%
-  exactly. Quote the vote counts (39,100 to 38,868) or the printed percentage, not a one-decimal figure.
+  cast (so voters who skipped a race count as non-support), 13 of 15 races fall under 50%.
 - **Names.** Names in the 2018 text file lose accents (for example, Chavez for Chávez).
 - **Robustness.** The share of races under 50% ranges from 54% to 67% when any single election year is
   dropped.
@@ -167,9 +160,7 @@ formats; `crosscheck_bulletins.py` compares two sources race by race.
  
 ![Scatter chart of the winner's share of votes against the number of candidates in each contested race, with a dashed line at 50%. Races with two candidates are all above the line; most races with three or more candidates are below it.](results/chart_share_vs_candidates.png)
  
-Both charts are in `results/` as PNG and SVG (`chart_winning_shares`, `chart_share_vs_candidates`). Bar
-colors come from the Okabe-Ito color-blind-safe palette, and the label colors are chosen for readable
-contrast.
+Both charts are in `results/` as PNG and SVG (`chart_winning_shares`, `chart_share_vs_candidates`).
 
 ## License and contact
 
